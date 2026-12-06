@@ -8,20 +8,20 @@ start_budget = money
 
 while True:
 
-    print(f"\nI have {money:.2f}zł budget and the value of my inventory is {inv_value:.2f}zł.")
+    print(f"\nI have {money:.2f}PLN budget and the value of my inventory is {inv_value:.2f} PLN.")
     print(f"\nI have opened {opened} cases.")
 
     if money < OPEN_COST:
         print("You don't have enough money to open a case.")
         break
 
-    wybor = input("\nDo you want to open a case? yes/no ").strip().lower()
+    net = input("\nDo you want to open a case? yes/no ").strip().lower()
 
     
-    if wybor == "no":
+    if net == "no":
         print("No then... coward.")
         break
-    elif wybor == "yes":
+    elif net == "yes":
         money -= OPEN_COST
         opened += 1
 
