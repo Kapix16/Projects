@@ -8,34 +8,34 @@ start_budget = money
 
 while True:
 
-    print(f"\nMam obecnie {money:.2f}zł budżetu oraz wartość mojego ekwipunku to {inv_value:.2f}zł.")
-    print(f"\nOtworzyłem {opened} skrzynek.")
+    print(f"\nI have {money:.2f}zł budget and the value of my inventory is {inv_value:.2f}zł.")
+    print(f"\nI have opened {opened} cases.")
 
     if money < OPEN_COST:
-        print("Nie masz wystarczająco środków aby otworzyć skrzynię.")
+        print("You don't have enough money to open a case.")
         break
 
-    wybor = input("\nCzy chcesz otworzyć skrzynię? tak/nie ").strip().lower()
+    wybor = input("\nDo you want to open a case? yes/no ").strip().lower()
 
     
-    if wybor == "nie":
-        print("Nie to nie... cienias.")
+    if wybor == "no":
+        print("No then... coward.")
         break
-    elif wybor == "tak":
+    elif wybor == "yes":
         money -= OPEN_COST
         opened += 1
 
         drop = random.randint(1, 100)
         if drop <= 70:
-            print(f"Gratulację! Wylosowałeś skórkę niebieskiej rzadkości o niewiarygodnej wartości 2.00zł!")
+            print(f"Congratulations! You won a blue rarity skin with a value of 2.00PLN!")
             inv_value += 2.00
         elif drop <= 90:
-            print('Gratulacje! Wylosowałeś skórkę fioletowej rzadkości o wartości 15.00zł!')
+            print('Congratulations! You won a purple rarity skin with a value of 15.00PLN!')
             inv_value += 15.00
         elif drop <=98:
-            print(f"Gratulacje! Wylosowałeś skórkę czerwonej rzadkości o wartości 75.00zł!")
+            print(f"Congratulations! You won a red rarity skin with a value of 75.00PLN!")
             inv_value += 75.00
         else:
             knife_value = random.randint(250, 1500)
-            print(f"Gratulacje! Wylosowałeś nóż złotej rzadkości o wartości {knife_value:.2f}zł!!!!!")
+            print(f"Congratulations! You won a golden rarity knife with a value of {knife_value:.2f}PLN!!!!!")
             inv_value += knife_value
